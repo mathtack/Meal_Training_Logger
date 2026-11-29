@@ -72,6 +72,10 @@ npm run lint
 
 現在の基準は build・JST 全テスト合格、17ファイル／115テスト、循環依存0件、lint 0件。固定 offset の出力を比較するテストはタイムゾーンに依存するため、Windows を含めてテスト前に `TZ=Asia/Tokyo` を指定する。
 
+GitHub Actions の [CI](../.github/workflows/ci.yml) は `master` を対象とする PR と `master` への push で、Node.js 24.x と `npm ci` を使って同じ4項目を実行する。PR では GitHub が作成したマージ候補、push ではそのコミットが検証対象。失敗した項目とログは `Quality gate` チェックから確認できる。
+
+DB migration、隔離検証スクリプト、その合成データを変更する場合は [DB の隔離検証](#normalized-database-verification) も実施する。PGlite はアプリの lockfile と別に導入するため、共通の4項目はアプリの lockfile から実行できる範囲に統一する。
+
 ## Manual system test
 
 Supabase Auth / CRUD / RLS / multi-device など、browser と実環境を必要とする確認は `docs/system-test.md` を利用する。
