@@ -5,6 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   test: {
-    exclude: [...configDefaults.exclude, 'workspace/**'],
+    exclude: [...configDefaults.exclude, '70_workspace/**', 'workspace/**'],
   },
 })
