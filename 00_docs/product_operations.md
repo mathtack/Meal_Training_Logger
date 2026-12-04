@@ -16,6 +16,19 @@ DB の契約は [Database](../docs/database.md)、ブラウザでの受入は [�
 - 秘密情報、実データ、復旧用の書き出しは承認された Git 管理外の場所に保全する。Issue には判断・結果とアクセス可能な参照先を記録し、秘密情報や健康記録の本文を貼らない。
 - 対象、権限、現行の配信・書込状態、必要な復旧候補のいずれかを確認できない場合は、対象の操作を止める。
 
+## アプリの配信と公開後の確認
+
+Vercel の Production Branch は `master`。Production ドメインの自動割当は OFF とする。`master` への反映で作られた Production ビルドは、配信管理者が承認済みの対象を明示昇格する。
+
+1. 配信管理者は対象 SHA の GitHub Actions の `Quality gate`、Vercel の Production / Ready / Staged、現在の本番ドメインと復旧候補の配信 ID を照合し、個別承認を得る。
+2. 照合した Production ビルドを昇格する。公開ドメインが対象の配信 ID を指し、Instant Rollback の Previous が承認済みの復旧先を指すことを確認する。不一致があれば作業を止める。 [Vercel の昇格手順](https://vercel.com/docs/deployments/promoting-a-deployment)
+3. 公開応答と未ログイン表示を確認し、承認済みの試験アカウントと検証用レコードで認証・保存・再読込・更新・履歴・削除を確認する。結果は配信 Issue に記録する。不合格の場合は[切り戻し手順](#アプリ切り戻しと-db-異常) に従う。
+
+## 監視と障害記録
+
+- 配信状態、CDN の応答・エラー率は Vercel の Observability で確認する。ブラウザ内のエラーは、試験端末での手動確認と再現結果で扱う。外部エラー収集 SDK とログ転送の導入は、運用上の不足を確認した時点で別途評価する。
+- 配信 Issue に時刻、配信 ID・SHA、対象機能、再現手順、確認結果、対応を残す。メールアドレス、ユーザー識別子、健康記録、認証情報、リクエスト本文、生ログは転記しない。
+
 ## 書込の凍結と再開
 
 書込の制御点は `migration_private.daily_record_write_mode` の singleton 行。正規化の保存・削除 RPC は `normalized` を要求する。`frozen` はアプリからの正規化書込を拒否し、進行中の書込 transaction が終わるまでモード変更が待機し得る。読込やすべての管理者操作を止める設定としては使わない。詳細は [モードとロックの定義](../supabase/migrations/20261106033054_atomic_cutover_mirror.sql) と [現行 RPC](../supabase/migrations/20261125212008_retire_jsonb_runtime.sql) を参照する。
