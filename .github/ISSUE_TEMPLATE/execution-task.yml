@@ -26,6 +26,16 @@ body:
       required: true
 
   - type: textarea
+    id: independent_review
+    attributes:
+      label: 独立レビュー（該当する場合）
+      description: Reviewer、使う経路、レビューを必要とする時点を記録する。[Cloud での独立レビュー](https://github.com/mathtack/Meal_Training_Logger/blob/master/00_docs/development_standard.md#cloud-での独立レビュー)
+      placeholder: |
+        Reviewer　Gemini（Antigravity Remote Agents）
+        経路　GitHub 経由の半自動中継
+        時点　品質ゲートの確認後、Issue の完了前
+
+  - type: textarea
     id: objective
     attributes:
       label: Objective

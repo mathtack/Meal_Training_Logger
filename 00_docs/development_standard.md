@@ -73,6 +73,17 @@ Child完了後、ユーザーの明示指示なしに次Childへ自動で進ま�
 - 並行作業は別の作業ツリーと承認されたブランチを使用する。共有設定やファイルへの書き込みは担当と順序を先に合意し、Agent 固有の設定・資格情報を他の担当と共有する必要がある場合は承認された経路を使う。
 - 承認は対象 Issue の Scope・STOP GATE と [本番運用](product_operations.md) に従う。既存の動作・公開契約を変える場合は、差分と受入条件を明確にして変更の判断を受ける。
 
+#### Cloud での独立レビュー
+
+Codex Cloud と Gemini（Antigravity Remote Agents）で Git 差分を独立レビューする場合は、GitHub Issue または PR で依頼と結果を共有する。実行 Issue に Reviewer、使う経路、レビューを必要とする時点を記録する。主担当は対象ブランチの修正と検証を担当し、Reviewer は別の作業環境で対象を読み取って判定を返す。
+
+1. **依頼**。主担当はリポジトリ、Issue／PR、base と head の完全な SHA、対象範囲、受入条件、検証結果を一つの依頼にまとめ、そのコメントのリンクを渡す。依頼前にリモートの head が指定 SHA と一致することを確認する。独立した初回レビューには、先行レビューの所見や想定指摘を入力に含めない。
+2. **起動と回答**。GitHub 経由での半自動中継では、利用者が依頼コメントのリンクを指定して Reviewer の Cloud タスクを起動する。初回の独立レビューでは、指定された依頼コメントと、そこから参照する差分・仕様・検証結果だけを入力に使う。Reviewer は差分の base と head を照合し、投稿前にリモートの head が依頼と一致することを確認する。対象 head の完全な SHA、判定、指摘箇所と根拠を依頼に紐づく結果として GitHub に記録する。利用者は結果コメントのリンクで主担当に回収開始を合図する。依頼と結果の本文は GitHub 上のリンクで参照する。
+3. **回収と再レビュー**。主担当は依頼、結果およびリモートの head を照合し、検証結果と指摘への対応を実行 Issue に残す。レビュー対象を修正した場合は、新しい SHA と差分で再依頼する。主担当が照合と対応記録を済ませ、採用する head の判定が実行 Issue で定めたレビュー条件を満たした時点で、独立レビューの Done 項目を完了とする。Issue 全体の完了・Close・統合判断は、他の Done 条件、[Child completion / handoff](#child-completion--handoff)、承認および STOP GATE に従う。
+4. **停止と再開**。対象 SHA の不一致があれば、依頼前は送信を、Reviewer の照合時は判定の投稿を、主担当の回収時は結果の採用を止める。権限や利用枠が不足する場合や結果を回収できない場合も、その工程で停止する。停止理由・最後に確認した SHA・再開条件を実行 Issue に記録し、完了条件が未達なら [Abnormal stop](#abnormal-stop) に従う。
+
+Cloud 間の担当交代と独立レビューは [#88 の統合受入](https://github.com/mathtack/Meal_Training_Logger/issues/88#issuecomment-7411367439)、GitHub 経由の半自動中継は [#123 の実測](https://github.com/mathtack/Meal_Training_Logger/issues/123#issuecomment-7430111067) を参照する。自動起動・回収の残件は [#90](https://github.com/mathtack/Meal_Training_Logger/issues/90) に記録されている。
+
 ### Child completion / handoff
 
 予定どおりChildを完了した場合は、原則として以下の順で処理する。
