@@ -84,6 +84,16 @@ Codex Cloud と Gemini（Antigravity Remote Agents）で Git 差分を独立レ�
 
 Cloud 間の担当交代と独立レビューは [#88 の統合受入](https://github.com/mathtack/Meal_Training_Logger/issues/88#issuecomment-7411367439)、GitHub 経由の半自動中継は [#123 の実測](https://github.com/mathtack/Meal_Training_Logger/issues/123#issuecomment-7430111067) を参照する。自動起動・回収の残件は [#90](https://github.com/mathtack/Meal_Training_Logger/issues/90) に記録されている。
 
+#### Grok Build CLI での独立レビュー
+
+公開可能な Git 差分の独立 Reviewer に Grok Build CLI を指定できる。実行 Issue には Reviewer、利用者が起動して回答を中継する経路、レビュー時点を記録する。依頼の作成、再レビュー、停止と再開は [Cloud での独立レビュー](#cloud-での独立レビュー) の手順に従う。
+
+1. 利用者は既存アカウントで Grok Build CLI を起動し、GitHub の依頼コメントのリンクを渡す。初回レビューの入力は依頼コメントと、そこから参照する公開可能な差分・仕様・検証結果に限る。
+2. Grok は依頼 ID、完全な base/head SHA、判定、指摘箇所と根拠を返す。利用者は回答を主担当に渡す。
+3. 主担当は依頼と回答の base/head SHA を照合し、記録前にリモートの head を確認する。一致した結果を、Grok の回答を主担当が中継したことが分かる形で、依頼に紐づけて GitHub に記録する。
+
+利用者が回答を中継する経路は [#126 の実測](https://github.com/mathtack/Meal_Training_Logger/issues/126#issuecomment-8111486377) を参照する。
+
 ### Child completion / handoff
 
 予定どおりChildを完了した場合は、原則として以下の順で処理する。
